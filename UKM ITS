@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMB ITS - Lembaga Minat Bakat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+        .filter-btn.active {
+            background: linear-gradient(135deg, #640D14 0%, #97727D 100%);
+            color: white;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, #640D14 0%, #97727D 100%);
+        }
+        .logo-container {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .logo-container img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="hero-bg text-white py-16">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-5xl font-bold mb-4">LMB ITS</h1>
+            <p class="text-xl opacity-90 mb-8">Lembaga Minat Bakat Institut Teknologi Sepuluh Nopember</p>
+            <div class="flex flex-wrap justify-center items-center gap-3 text-lg">
+                <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full">🥋 Bela Diri</span>
+                <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full">⚽ Olahraga</span>
+                <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full">🎨 Seni</span>
+                <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full">⭐ Khusus</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filter Buttons -->
+    <div class="container mx-auto px-6 py-8">
+        <div class="flex flex-wrap justify-center gap-3 mb-8">
+            <button class="filter-btn active px-6 py-3 rounded-full font-medium bg-gray-200 text-gray-700" data-filter="all">
+                Semua UKM
+            </button>
+            <button class="filter-btn px-6 py-3 rounded-full font-medium bg-gray-200 text-gray-700" data-filter="Bela Diri">
+                🥋 Bela Diri
+            </button>
+            <button class="filter-btn px-6 py-3 rounded-full font-medium bg-gray-200 text-gray-700" data-filter="Olahraga">
+                ⚽ Olahraga
+            </button>
+            <button class="filter-btn px-6 py-3 rounded-full font-medium bg-gray-200 text-gray-700" data-filter="Seni">
+                🎨 Seni
+            </button>
+            <button class="filter-btn px-6 py-3 rounded-full font-medium bg-gray-200 text-gray-700" data-filter="Khusus">
+                ⭐ Khusus
+            </button>
+        </div>
+
+        <!-- UKM Grid -->
+        <div id="ukm-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- UKM cards will be inserted here by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12 mt-16">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-2xl font-bold mb-4">LMB ITS</h3>
+            <p class="text-gray-400 mb-6">Lembaga Minat Bakat Institut Teknologi Sepuluh Nopember</p>
+            <p class="text-gray-400 mb-6">Mengembangkan potensi mahasiswa melalui berbagai unit kegiatan</p>
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="mailto:sankalpavikasana@gmail.com" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2">
+                    📧 sankalpavikasana@gmail.com
+                </a>
+                <a href="https://instagram.com/lmb_its" target="_blank" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2">
+                    📱 @lmb_its
+                </a>
+                <a href="https://tiktok.com/@lmb_its" target="_blank" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2">
+                    🎵 @lmb_its
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const ukmList = [
+            {
+                nama: "Karate-Do",
+                bidang: "Bela Diri",
+                deskripsi: `UKM Karate-Do ITS merupakan unit kegiatan mahasiswa yang bergerak di bidang bela diri dan telah berdiri sejak tahun 1973. Karate sendiri merupakan sebuah beladiri dengan tangan kosong yang berasal dari Jepang.`,
+                logo: "https://drive.google.com/uc?export=view&id=14vf3xOSesZ40RnKYOOeuVa_93WYF0QVD",
+                instagram: "https://instagram.com/ukmkaratedoits"
+            },
+            {
+                nama: "Shorinji Kempo",
+                bidang: "Bela Diri",
+                deskripsi: `UKM Shorinji Kempo ITS merupakan UKM yang menggeluti Kempo. Beladiri ini berasal dari Jepang yang metode latihan sesuai filosofi ``jiwa dan tubuh adalah sebuah kesatuan yang tak terpisahkan“ (shinshin ichinyo) dan ``melatih tubuh dan jiwa`` (kenzen ichinyo). Dengan demikian Kempo mempunyai tiga manfaat: ``pelatihan dan pertahanan diri“ (goshin rentan), ``pelatihan mental`` (seishin shuyo) dan ``meningkatkan kesehatan“ (kenko zoshin).`,
+                logo: "https://drive.google.com/uc?export=view&id=1FZ2HwKJYyFKILAnto3Z8vfJR_hmsgwWO",
+                instagram: "https://instagram.com/shorinjikempoits"
+            },
+            {
+                nama: "Kendo",
+                bidang: "Bela Diri",
+                deskripsi: `Kendo merupakan seni beladiri Jepang yang menggunakan pedang bambu dan pelindung tubuh. Di negara asalnya, Jepang, Kendo menjadi pilihan pelajaran wajib di tingkat SMP.`,
+                logo: "https://drive.google.com/uc?export=view&id=1tnLQ6VWmNq7EgPihG2QLCcCvOk_haHO9",
+                instagram: "https://instagram.com/kendoits"
+            },
+            {
+                nama: "Merpati Putih (MP)",
+                bidang: "Bela Diri",
+                deskripsi: `UKM Merpati Putih ITS merupakan suatu wadah penyaluran minat bakat Mahasiswa dalam bidang bela diri. UKM Merpati Putih sendiri singkatan dalam bahasa jawa, yaitu ``Mersudi Patitising Tindak Pusakane Hening`` atau yang dalam bahasa indonesia berarti ``Mencari sampai mendapat Kebenaran dengan Ketenangan``. Sehingga diharapkan, anggota Merpati Putih akan menyelaraskan hati dan pikiran dalam setiap tindakannya. Hal yang membedakan Merpati Putih dengan Beladiri yang lainnya adalah Teknik Olah Nafas dan Tenaga Dalam.`,
+                logo: "https://drive.google.com/uc?export=view&id=1Bi-4UeHuHNhHp1eHqAtuW0e3gIKI1lVm",
+                instagram: "https://instagram.com/merpati_putih_its"
+            },
+            {
+                nama: "Muay Thai",
+                bidang: "Bela Diri",
+                deskripsi: `IMA memiliki fokus untuk melatih dan mengajarkan seni beladiri Muay Thai yang berasal dari Thailand. IMA juga merupakan fasilitator bagi anggotanya yang ingin mendalami kegiatannya sekaligus mengikuti kompetisi kejuaraan.`,
+                logo: "https://drive.google.com/uc?export=view&id=1tPW6BFWiCzTcpVh5OHYBoRiVM_AnAmOf",
+                instagram: "https://instagram.com/itsmuaythai"
+            },
+            {
+                nama: "Taekwondo",
+                bidang: "Bela Diri",
+                deskripsi: `UKM Taekwondo ITS merupakan organisasi yang menaungi mahasiswa ITS dalam bidang beladiri taekwondo. UKM Taekwondo ITS telah berdiri sejak tahun 1999. Melalui UKM Taekwondo ITS, kalian akan mendapatkan pengembangan skills tidak hanya dalam ranah keatletan, tetapi juga dalam hal manajerial organisasi.`,
+                logo: "https://drive.google.com/uc?export=view&id=1uYBGjEoZfjQg__bRD6MZFUxZmLDnFqeN",
+                instagram: "instagram.com/taekwondo_its"
+            },
+            {
+                nama: "Perisai Diri",
+                bidang: "Bela Diri",
+                deskripsi: `Perisai Diri Unit ITS mengajarkan pesilat mengenai teknik bela diri yang efektif dan efisien, baik tangan kosong maupun dengan senjata. Metode praktis dalam Perisai Diri adalah latihan serang hindar yang menghasilkan motto “Pandai Silat Tanpa Cidera”.`,
+                logo: "https://drive.google.com/uc?export=view&id=1Bh_ODsS3uu7Kyw_U0fORl6lrEUVnKMAx",
+                instagram: "instagram.com/perisaidiri_its"
+            },
+            {
+                nama: "PSHT",
+                bidang: "Bela Diri",
+                deskripsi: `PSHT merupakan suatu persaudaraan ``perguruan`` silat yang bertujukan membentuk manusia berbudi luhur, mengetahui benar dan salah bertakwa pada Tuhan Yang Maha Esa dan mengajarkan kesetiaan pada hati sanubari serta mengutamakan persaudaraan antar anggota. UKM satu ini juga tidak kalah dalam mencetak prestasi.`,
+                logo: "https://drive.google.com/uc?export=view&id=1ekmHDpOgCwhnf2zJpfVK4NSYleP-rSmm",
+                instagram: "instagram.com/psht_its"
+            },
+            {
+                nama: "IBC",
+                bidang: "Olahraga",
+                deskripsi: `Badminton merupakan salah satu olahraga kejayaan Indonesia. Jika kamu suka berlarian mengejar bulu tangkis dan bergerak aktif, UKM ini adalah tempat yang sesuai untuk kamu. Latih badanmu dan temukan orang dengan hobi sama disini, dan temukan rumah keduamu di ITS.`,
+                logo: "https://drive.google.com/uc?export=view&id=1XeOlD3WX-D0UHH8XZYJ-o0xQRrG07IGE",
+                instagram: "instagram.com/ukm_badminton_its"
+            },
+            {
+                nama: "ITS Basketball",
+                bidang: "Olahraga",
+                deskripsi: `Jika kamu menyukai olahraga bola basket, UKM basket ITS bisa menjadi pilihan kamu untuk mengembangkan skill. Tak hanya untuk kompetisi bola basket, namun juga untuk bermain dan berkomunitas dengan orang ber-passion sama dengan kamu. Lihat keseruan UKM bola basket disini.`,
+                logo: "https://drive.google.com/uc?export=view&id=1R9sokza6iRuD0pAeHgsX0yyb4_i9czH4",
+                instagram: "instagram.com/ukmbasketits"
+            },
+            {
+                nama: "ITS Billiard",
+                bidang: "Olahraga",
+                deskripsi: `Kamu suka bermain biliard? di ITS terdapat UKM biliard yang menjadi rumah bagi kalian yang hobi dan passion sama.`,
+                logo: "https://drive.google.com/uc?export=view&id=1uPYtln2VN7iR4FX7hystAocbTVC6bAgx",
+                instagram: "instagram.com/itsbilliard"
+            },
+            {
+                nama: "Bridge",
+                bidang: "Olahraga",
+                deskripsi: ` Tak sekedar bermain, UKM ini juga mengajari kamu strategi, sportifitas dan juga memacu kamu untuk berkompetisi hingga tingkat internasional. Lihat selengkapnya disini.`,
+                logo: "https://drive.google.com/uc?export=view&id=1qaIutfNrVDbTfFHpwK_5QwXI10c2oeeo",
+                instagram: "instagram.com/bridge.its"
+            },
+            {
+                nama: " Catur",
+                bidang: "Olahraga",
+                deskripsi: ` Bagi kalian yang menyukai catur, ITS memiliki UKM catur yang menampung hobi kamu dalam bermain permainan papan ini. Ikuti serunya kegiatan UKM catur di ITS disini.`,
+                logo: "https://drive.google.com/uc?export=view&id=1FEL4W3Y-kB-cl0govxPtBBZpL2yW8hZe",
+                instagram: " instagram.com/ucitssepuluhnopember "
+            },
+            {
+                nama: "Flag Football",
+                bidang: "Olahraga",
+                deskripsi: ` UKM yang berdiri pada tahun 2013 ini, merupakan wadah bagi mahasiswa ITS yang minat dan bakatnya di olahraga flag football. UKM Flag Football ini memiliki nama lain yaitu Seaborg, atau nama tim dari UKM Flag Football ini sendiri. UKM ini telah mengikuti banyak perlombaan dan diantaranya menjadi juara, diantaranya perlombaan nasional College Bowl dan Surabaya Flag Football League. Kegiatan UKM Flag Football sendiri ada latihan rutin, welcoming party, internalisasi.`,
+                logo: "https://drive.google.com/uc?export=view&id=1I6rDl1CSOqDTCFxeouJ0wFkQBrmmu6ab",
+                instagram: "instagram.com/its.flagfootball"
+            },
+            {
+                nama: "ITS Voli",
+                bidang: "Olahraga",
+                deskripsi: ` UKM Volleyball ITS didirikan pada tahun 2016 atas rekomendasi Lembaga Minat Bakat (LMB) dari komunitas penggemar volleyball ITS. Walau baru 4 tahun, UKM Volleyball ITS sudah mampu menembus 8 besar nasional dalam kejuaraan voli antar perguruan tinggi. Kegiatan-kegiatan yang ada di UKM Volleyball ITS ini antara lain latihan rutin, sparing, POMITS, dan Pires. UKM Volleyball melakukan latihan rutinnya di Kampus Manyar.`,
+                logo: "https://drive.google.com/uc?export=view&id=1_9AlfpPGQGeO3ALI8P9N3TLZb0L3JnnH",
+                instagram: "instagram.com/ukmvoli.its"
+            },
+            {
+                nama: "Sepakbola",
+                bidang: "Olahraga",
+                deskripsi: ` Sepakbola merupakan salah satu olahraga paling populer di dunia. Jika kamu menyukai sepak bola, UKM Sepak Bola ITS bisa menjadi pilihan kamu untuk mengembangkan skill. Tak peduli kamu ingin jadi juara lapangan hijau atau sekedar bermain, kamu akan menemukan rumah disini. Lihat keseruan UKM bola basket disini.`,
+                logo: "https://drive.google.com/uc?export=view&id=1QW1nnokzoJ2h9gIamW8dAE2aBUxNlAt2",
+                instagram: " instagram.com/ukmsepakbolaits "
+            },
+            {
+                nama: "Tenis Lapangan",
+                bidang: "Olahraga",
+                deskripsi: ` Kamu suka olahraga yang menguatkan badan dan lengan? tenis bisa menjadi olahraga untuk mengembangkan hobi kamu. Disini kamu akan bertemu dengan orang dengan hobi sama hingga keluarga baru dengan ketertarikan sama. Llihat keseruan UKM ini disini.`,
+                logo: "https://drive.google.com/uc?export=view&id=1Nw8BxyKoiJPupK0TLFXTdj9RTuEOd0QN",
+                instagram: "instagram.com/tennis_its"
+            },
+            {
+                nama: "Softball",
+                bidang: "Olahraga",
+                deskripsi: ` Softball merupakan olahraga beregu yang terdiri dari 2 tim dimana setiap tim akan bergantian menjadi pemukul dan penjaga. UKM Softball ITS berdiri pada tahun 2015. UKM ini memiliki nama lain yaitu Stingray, yang dimana Stringray sendiri merupakan nama tim dari softball ITS. Kegiatan UKM Softball dilakukan di Taman Alumni. Perlombaan yang pernah diikuti oleh UKM Softball adalah Liga Mahasiswa, UGM CUP, REDFOX, dan Unair Cup.`,
+                logo: "https://drive.google.com/uc?export=view&id=1qpTy0C0YhH6BUafSBYVAY55Wlei7QYI9",
+                instagram: "instagram.com/ukmsoftballits"
+            },
+            {
+                nama: "ITS Archery (ITSA)",
+                bidang: "Olahraga",
+                deskripsi: ` ITS Archery merupakan UKM yang baru berdiri pada tahun 2019. UKM yang berslogan “membidik dengan hati ini” sebelumnya berawal dari komunitas ITS Archery. UKM ITS Archery memiliki beberapa kegiatan diantaranya latihan rutin, fun games, dan internal archery competition (INARCO). Prestasi yang pernah diraih oleh UKM ini antara lain Juara 1 Horsebow Ground Archery RH2C Competition 2020 dan Juara 3 Lomba Field Archery 2019.`,
+                logo: "https://drive.google.com/uc?export=view&id=1enxlQLkA4eUEBKywmxKp8bu7PcGyVAb-",
+                instagram: "instagram.com/archeryits"
+            },
+            {
+                nama: "HDE",
+                bidang: "Olahraga",
+                deskripsi: ` Heroes Day E-Sports (HDE) adalah wadah pengembangan yang cocok untuk kalian yang tertarik di bidang E-Sport. Bagi kalian yang ingin bermain games sekaligus dapat banyak benefit UKM ini sangat cocok di ikuti.`,
+                logo: "https://drive.google.com/uc?export=view&id=1ddBn0U6bPbDfNsAFOTPWvbLPmpTOj7rM",
+                instagram: "instagram.com/its.heroesdayesports"
+            },
+            {
+                nama: "GOLF",
+                bidang: "Olahraga",
+                deskripsi: ` Golf ITS adalah salah satu UKM Bidang Olahraga yang berfokus pada permainan golf. Di UKM ini kalian akan diajari gimana cara bermain yang benar.`,
+                logo: "https://drive.google.com/uc?export=view&id=1ROOuFk05VAlOjgFo15AnWSkMChc5v3eR",
+                instagram: "instagram.com/ukm_golfits"
+            },
+            {
+                nama: "Tenis Meja",
+                bidang: "Olahraga",
+                deskripsi: ` Tenis Meja ITS adalah salah satu calon UKM yang mewadahi pengembangan mahasiswa yang berfokus pada tenis meja. Buat kalian yang suka permainan ini boleh banget join karena dijamin asik.`,
+                logo: "https://drive.google.com/uc?export=view&id=1lp4J-qzPwmond2_YYYpvOqNOz1O0B0Ld",
+                instagram: "instagram.com/tenismeja.its"
+            },
+            {
+                nama: "Rebana (URI)",
+                bidang: "Seni",
+                deskripsi: ` UKM Rebana merupakan UKM yang melestarikan seni tradisional Hazarah Banjari . Temukan ekspresimu lewat seni musik ini dan temukan keluarga yang berbagi passion dan kecintaan denganmu.`,
+                logo: "https://drive.google.com/uc?export=view&id=16K1rvpPLxs5VSGEevc9_SsmRpj__32lo",
+                instagram: "instagram.com/ukmrebanaits"
+            },
+            {
+                nama: "Musik",
+                bidang: "Seni",
+                deskripsi: ` UKM Musik bisa jadi pilihan kamu. Tak peduli kamu suka menyanyi, atau bermain musik, kamu akan diterima disini. Tak sedikit anggota UKM Musik yang melalangbuana dalam pentas dan kompetisi.`,
+                logo: "https://drive.google.com/uc?export=view&id=1LmiCb31JRHg_1UG0iFhoe3_gS08TuT28",
+                instagram: "instagram.com/musikits"
+            },
+            {
+                nama: "PSM ITS",
+                bidang: "Seni",
+                deskripsi: ` Paduan Suara Mahasiswa (PSM) ITS adalah tempat terbaik bagi kamu untuk belajar. Tak hanya soal paduan suara, kamu juga akan ditempa menjadi tim yang handal hingga ke kompetisi internasional.`,
+                logo: "https://drive.google.com/uc?export=view&id=18pnUxdIhV0GUClk5-pmc8p8AxVzaOqbe",
+                instagram: "instagram.com/itschoir"
+            },
+            {
+                nama: "Teater Tiyang Alit",
+                bidang: "Seni",
+                deskripsi: ` Bergabunglah bersama Teater Tiyang Alit dan tenggelamkan dirimu dalam lakon dan cerita bersama orang dengan passion sama.`,
+                logo: "https://drive.google.com/uc?export=view&id=19P_LxhoE57riQW71kAFGVW3tHKz55irM",
+                instagram: "instagram.com/teatertiyangalit"
+            },
+            {
+                nama: "UKAFO",
+                bidang: "Seni",
+                deskripsi: ` UKAFO menyatukan orang dengan hobi fotografi dan menjadi wadah yang tepat untuk belajar fotografi. Kembangkan passionmu dan temukan keluarga baru disini! Pelajari lebih lanjut tentang UKAFO disini.`,
+                logo: "https://drive.google.com/uc?export=view&id=1QAzwf5Iv_lmg_BW37KMpkcuxi2xxkHGY",
+                instagram: "instagram.com/ukafo_its"
+            },
+            {
+                nama: "UKTK",
+                bidang: "Seni",
+                deskripsi: ` Di sini kamu bisa mengembangkan minatmu dibidang tari tradisional, modern dan juga seni karawitan.`,
+                logo: "https://drive.google.com/uc?export=view&id=123_Yd0vYgJz-xUQ24PYj2Ih0YGrUteUD",
+                instagram: "instagram.com/uktkits"
+            },
+            {
+                nama: "VSNMC",
+                bidang: "Seni",
+                deskripsi: ` VSNMC atauVictory Sepuluh Nopember Marching Corps yang merupakan wadah minat bakat mahasiswa ITS dalam bidang Marching Band. Jika kamu suka bermain musik dalam grup besar, maka VSNMC adalah tempat yang tepat bagi kamu untuk berekspresi.`,
+                logo: "https://drive.google.com/uc?export=view&id=1yU2-6H6dlqrWisKNSwkTRIsFcBkjsVqE",
+                instagram: "instagram.com/vsnmc_its"
+            },
+            {
+                nama: "ITS Astronomy Club",
+                bidang: "Khusus",
+                deskripsi: ` Jika kamu juga takjub dengan fenomena yang menciptakan alam semesta, perilaku benda langit dan dunia tempat kita hidup, maka UKM ini adalah tempat yang cocok untuk kamu.`,
+                logo: "https://drive.google.com/uc?export=view&id=1PqR76fU3kVOwOBjBMaVcSxQQ3-Mt-259",
+                instagram: "instagram.com/its_astronomyclub"
+            },
+            {
+                nama: "IFLS",
+                bidang: "Khusus",
+                deskripsi: ` IFLS adalah UKM yang bergerak dalam bidang Bahasa dan Budaya Asing. Terdiri dari divisi ITS Debating Society, Jepang, Korea, Dueling Cards, dan IFLS Culture.`,
+                logo: "https://drive.google.com/uc?export=view&id=1Wl1WuUJBsfXvb-sE1zzcGA0IOekHdcB-",
+                instagram: "instagram.com/ifls_its"
+            },
+            {
+                nama: "KOPMA",
+                bidang: "Khusus",
+                deskripsi: ` UKM Kopma Dr Angka bisa menjadi tempat yang tepat bagi kamu untuk berkembang. Tak sekedar UKM, Kopma Dr Angka juga telah dipercaya dalam produksi berbagai produk ITS serta pemasarannya.`,
+                logo: "https://drive.google.com/uc?export=view&id=1kAL-u9quZ04cvasMu7UpS5fgREg6rAyQ",
+                instagram: "instagram.com/kopma_its"
+            },
+            {
+                nama: "KSR-PMI",
+                bidang: "Khusus",
+                deskripsi: ` KSR PMI ITS merupakan Unit kegiatan yang menggembangkan kemampuan di bidang kepalangmerahan dan kesehatan. Unit ini mengembangkan kemampuan anggota melalui kegiatan-kegiatan pengabdian masyarakat seperti pekan kesehatan.`,
+                logo: "https://drive.google.com/uc?export=view&id=18G9lvpOFrPB0azT6lN0SN_nhp3sc660V",
+                instagram: "instagram.com/ksrpmiits"
+            },
+            {
+                nama: "LPM 1.0",
+                bidang: "Khusus",
+                deskripsi: ` Disini kalian akan bertemu dan berinteraksi dengan sesama mahasiswa yang hobi menuangkan pemikiran dan peristiwa di sekitarnya lewat berbagai tulisan jurnalistik.`,
+                logo: "https://drive.google.com/uc?export=view&id=1ZQ9QL5-Kb982RHBODA1Psa3xkH9y1N00",
+                instagram: "instagram.com/satukosong_its"
+            },
+            {
+                nama: "Maritime Challenge",
+                bidang: "Khusus",
+                deskripsi: ` ITS memiliki UKM bagi kalian yang mencintai dan ingin mempelajari budaya maritim Indonesia. Tidak hanya belajar mengenai transportasi maritim, kalian juga bisa mengolah fisik dengan menjadi tim dayung MC yang sudah menyebrang laut hingga ke Eropa.`,
+                logo: "https://drive.google.com/uc?export=view&id=1IzJp_ZGEOO__Gx-z6JTS-7t2xwRmm-ao",
+                instagram: "instagram.com/maritime.challenge"
+            },
+            {
+                nama: "Penalaran",
+                bidang: "Khusus",
+                deskripsi: " UKM penalaran adalah tempat bagi kalian yang suka berpikir dan berjiwa kritis. Ini juga rumah bagi kalian yang selalu haus pada ilmu pengetahuan.",
+                logo: "https://drive.google.com/uc?export=view&id=1diC5bvOKhHTgpYRzxLEaHfM_e0TBs3Kx",
+                instagram: "instagram.com/penalaranits"
+            },
+            {
+                nama: "UKM Menwa",
+                bidang: "Khusus",
+                deskripsi: " Resimen Mahasiswa (MENWA) 802-ITS merupakan wadah penyaluran potensi mahasiswa dalam rangka mewujudkan hak dan kewajiban warga negara dalam bela negara. Melalui Menwa, mahasiswa dilatih untuk lebih disiplin, berpengetahuan luas, berfisik kuat, dan bermental baja.",
+                logo: "https://drive.google.com/uc?export=view&id=1ca0RbwVmKKwSc-XCInNpLd47C680qWHr",
+                instagram: "instagram.com/menwaits"
+            },
+            {
+                nama: "Pramuka",
+                bidang: "Khusus",
+                deskripsi: "UKM Pramuka ITS merupakan pangkalan dari gugus depan Surabaya 610 dan Surabaya 611. Pramuka ITS terus berusaha mengubah mindset masyarakat tentang pramuka pada umumnya menjadi pramuka dengan wawasan teknologi.",
+                logo: "https://drive.google.com/uc?export=view&id=1o4Qs9s3LCWZPv2hgLoYQ5Ub5wiVKKOuN",
+                instagram: "instagram.com/pramuka.its"
+            },
+            {
+                nama: "Robotik",
+                bidang: "Khusus",
+                deskripsi: " Robotika merupakan salah satu gengsi perguruan tinggi teknik. Dan Robotika ITS sudah punya reputasi mentereng di tingkat nasional sampai internasional. Disini kalian akan belajar mengenai seluk beluk robot mulai dari robot humanoid, pemadam api hingga penari.",
+                logo: "https://drive.google.com/uc?export=view&id=1JHjYHhhY8ikqXSdel0CbmCCK9Fho9qEZ",
+                instagram: "instagram.com/its.robotics"
+            },
+            {
+                nama: "PLH Siklus",
+                bidang: "Khusus",
+                deskripsi: " UKM yang memiliki ranah sosial dan lingkungan serta berfokus pada konservasi Lingkungan. Selain itu terdapat 4 (empat) olahraga pengiring kegiatan PLH SIKLUS ITS yaitu Rock Climbing, Rafting, Caving, dan Mountaineering.",
+                logo: "https://drive.google.com/uc?export=view&id=19HfJHqd5gLoX-zJD05d8Ez0DWXOm4CwI",
+                instagram: "instagram.com/plhsiklusits"
+            },
+            {
+                nama: "TDC ITS",
+                bidang: "Khusus",
+                deskripsi: "Technopreneurship Development Center merupakan UKM yang tepat bagi kalian yang passionate dalam bidang wirausaha dan ingin membuat usaha secara mandiri. Di bawah bimbingan pengajar di ITS, anggota UKM TDC akan berkumpul bersama sesama pengusaha untuk menggodok dan mengembangkan usahanya.",
+                logo: "https://drive.google.com/uc?export=view&id=17aA24klanj5Q8wVjHpJoPB5wG9u3FTjK",
+                instagram: "instagram.com/tdcits"
+            },
+            {
+                nama: "MUN",
+                bidang: "Khusus",
+                deskripsi: "ITS MUN Club merupakan tempat paling tepat bagi kamu untuk berkembang. Di bawah IFLS, ITS MUN Club mewadahi skill kamu dalam simulasi sidang Persatuan Bangsa-Bangsa (PBB).",
+                logo: "https://drive.google.com/uc?export=view&id=1lskb0vgi7rzXE6ogmhac76LqH5Lyzdrq",
+                instagram: "instagram.com/itsmunclub"
+            },
+            {
+                nama: " UKM Automotive",
+                bidang: "Khusus",
+                deskripsi: "UKM Otomotif ITS merupakan salah satu calon UKM yang menaungi 5 tim riset mobil, yaitu Anargya ITS EV Team, Antasena ITS Team, Nogogeni ITS Team, ITS Team Sapuangin, dan Spektronics ITS Chem-E Car Team. UKM Otomotif ITS dibentuk atas dasar penanaman kepedulian dan kesadaran terhadap isu perubahan iklim dan penghematan energi.",
+                logo: "https://drive.google.com/uc?export=view&id=1OQ5SjDQ_rL5yUPkRqLai29t57FpM6_Q0",
+                instagram: "instagram.com/automotiveteam.its"
+            },
+            {
+                nama: "ITS Quran Society",
+                bidang: "Khusus",
+                deskripsi: "ITS Society For Quranic Studies adalah salah satu calon UKM yang berfokus pada pengembangan seni qur'ani yang diperlombakan di Musabaqoh Tilawatil Qur'an Mahasiswa Nasional (MTQMN).",
+                logo: "https://drive.google.com/uc?export=view&id=1Kmp5Jyb1tlDlocnMGSY8ciVBiicnwg7k",
+                instagram: "instagram.com/iqs.its"
+            }
+        ];
+
+        function createUKMCard(ukm) {
+            let bidangIcon, bidangColor;
+            if (ukm.bidang === 'Bela Diri') {
+                bidangIcon = '🥋';
+                bidangColor = 'bg-red-100 text-red-800';
+            } else if (ukm.bidang === 'Seni') {
+                bidangIcon = '🎨';
+                bidangColor = 'bg-purple-100 text-purple-800';
+            } else if (ukm.bidang === 'Khusus') {
+                bidangIcon = '⭐';
+                bidangColor = 'bg-yellow-100 text-yellow-800';
+            } else {
+                bidangIcon = '⚽';
+                bidangColor = 'bg-blue-100 text-blue-800';
+            }
+            
+            return `
+                <div class="ukm-card card-hover bg-white rounded-2xl shadow-lg overflow-hidden fade-in" data-bidang="${ukm.bidang}">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="logo-container mr-4">
+                                <img src="${ukm.logo}" alt="${ukm.nama}" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzAiIGhlaWdodD0iNzAiIHZpZXdCb3g9IjAgMCA3MCA3MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjcwIiBoZWlnaHQ9IjcwIiByeD0iMzUiIGZpbGw9IiNGM0Y0RjYiLz4KPHN2ZyB4PSIyMCIgeT0iMjAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSIjOUI5QkEwIj4KPHA+VUtNPC9wPgo8L3N2Zz4KPC9zdmc+'" />
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-xl font-bold text-gray-800 mb-1">${ukm.nama}</h3>
+                                <span class="inline-block px-3 py-1 rounded-full text-sm font-medium ${bidangColor}">
+                                    ${bidangIcon} ${ukm.bidang}
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-6 leading-relaxed">${ukm.deskripsi}</p>
+                        
+                        <div class="flex justify-between items-center">
+                            <a href="${ukm.instagram}" target="_blank" class="inline-flex items-center px-4 py-2 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-lg hover:from-pink-600 hover:to-purple-700 transition-all duration-300 font-medium">
+                                📱 Instagram
+                            </a>
+                            <button class="text-gray-400 hover:text-gray-600 transition-colors" onclick="shareUKM('${ukm.nama}', '${ukm.instagram}')">
+                                🔗 Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderUKM(filter = 'all') {
+            const grid = document.getElementById('ukm-grid');
+            const filteredUKM = filter === 'all' ? ukmList : ukmList.filter(ukm => ukm.bidang === filter);
+            
+            grid.innerHTML = filteredUKM.map(ukm => createUKMCard(ukm)).join('');
+        }
+
+        function shareUKM(nama, instagram) {
+            if (navigator.share) {
+                navigator.share({
+                    title: `UKM ${nama} - ITS`,
+                    text: `Lihat UKM ${nama} di Institut Teknologi Sepuluh Nopember`,
+                    url: instagram
+                });
+            } else {
+                navigator.clipboard.writeText(instagram).then(() => {
+                    alert('Link Instagram berhasil disalin!');
+                });
+            }
+        }
+
+        // Filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            renderUKM();
+            
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Filter UKM
+                    const filter = this.getAttribute('data-filter');
+                    renderUKM(filter);
+                });
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96cfc990063a4ad9',t:'MTc1NDgzMTk5Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
